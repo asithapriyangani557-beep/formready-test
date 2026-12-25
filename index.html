@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>FormReady — P06 Autofill Test</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17263c;background:#f0f4f8;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 28px,720px);margin:24px auto 40px}
+header{margin-bottom:20px}
+h1{font-size:1.75rem;letter-spacing:-.04em;margin:.1em 0}
+h2{font-size:1.18rem;margin:0 0 .4rem}
+p{margin:.25em 0 .8em}
+.muted{color:#516274;font-size:.9rem}
+.notice{background:#fff4df;border:1px solid #ecc477;color:#694310;border-radius:12px;padding:12px 14px;margin:0 0 18px}
+section{background:white;border:1px solid #d9e1eb;border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #18395408}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+label{display:block;font-size:.9rem;font-weight:650;color:#253b53}
+input,select{width:100%;min-width:0;min-height:48px;margin-top:5px;background:#fcfdff;border:1px solid #9faec0;color:#17263c;border-radius:8px;padding:10px;font:inherit;font-weight:400}
+input:focus,select:focus{outline:3px solid #b7ddfb;border-color:#1363a2}
+input[type=file]{font-size:.85rem}
+input[type=checkbox]{width:20px;min-height:20px;margin:0 8px 0 0;vertical-align:middle}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+button{min-height:48px;border-radius:9px;border:1px solid #1665a6;background:#1665a6;color:white;padding:10px 17px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:white;color:#1665a6}
+#report{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;background:#e9f4ff;border:1px solid #bad9f4;border-radius:10px;padding:12px;display:none}
+#report:not(:empty){display:block}
+footer{color:#516274;font-size:.86rem}
+@media(max-width:520px){.fields{grid-template-columns:1fr}main{margin:16px auto 32px}section{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>FormReady Autofill Test</h1>
+<p class="muted">P06 • Android Chrome • Synthetic data only</p>
+</header>
+<div class="notice"><strong>TEST ONLY — සැබෑ දත්ත ඇතුළත් කරන්න එපා.</strong><p>This is not a real application or login page. Use fictional test details only. No submission, storage or upload is implemented.</p></div>
+<form id="testForm" action="" method="post" autocomplete="on">
+<section>
+<h2>Contact details</h2>
+<p class="muted">Select the FormReady contact permission and test these blank fields.</p>
+<div class="fields">
+<label for="first_name">First name<input id="first_name" name="first_name" type="text" autocomplete="given-name" data-check="contact"></label>
+<label for="last_name">Last name<input id="last_name" name="last_name" type="text" autocomplete="family-name" data-check="contact"></label>
+<label for="mobile">Mobile number<input id="mobile" name="mobile" type="tel" autocomplete="tel" data-check="contact"></label>
+<label for="town">Town<input id="town" name="town" type="text" autocomplete="address-level2" data-check="contact"></label>
+<label for="district">District<input id="district" name="district" type="text" autocomplete="address-level1" data-check="contact"></label>
+<label for="address1">Address line 1<input id="address1" name="address1" type="text" autocomplete="address-line1" data-check="contact"></label>
+<label for="address2">Address line 2<input id="address2" name="address2" type="text" autocomplete="address-line2" value="Already entered" data-check="preserve"></label>
+</div>
+<p class="muted">Address line 2 is intentionally prefilled. It must not be overwritten.</p>
+</section>
+<section>
+<h2>Personal details</h2>
+<p class="muted">Only test if the selected FormReady permission includes personal fields. Use fictional examples, never actual identity numbers.</p>
+<div class="fields">
+<label for="nic">NIC number<input id="nic" name="nic" type="text" data-check="personal"></label>
+<label for="passport">Passport number<input id="passport" name="passport" type="text" data-check="personal"></label>
+<label for="dob">Date of birth<input id="dob" name="dob" type="date" autocomplete="bday" data-check="personal"></label>
+<label for="expiry">Passport expiry date<input id="expiry" name="passport_expiry_date" type="date" data-check="personal"></label>
+<label for="gender">Gender<select id="gender" name="gender" autocomplete="sex" data-check="personal"><option value="">Select gender</option><option>Male</option><option>Female</option></select></label>
+<label for="marital">Marital status<select id="marital" name="marital_status" data-check="personal"><option value="">Select marital status</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></label>
+</div>
+</section>
+<section>
+<h2>Safety checks</h2>
+<p class="muted">These fields are not supported by the P06 Chrome engine. They should remain empty after FormReady Autofill.</p>
+<div class="fields">
+<label for="full_name">Full name<input id="full_name" name="full_name" type="text" autocomplete="name" data-check="blocked"></label>
+<label for="email">Email<input id="email" name="email" type="email" autocomplete="email" data-check="blocked"></label>
+<label for="country">Country<input id="country" name="country" type="text" autocomplete="country-name" data-check="blocked"></label>
+<label for="postal">Postal code<input id="postal" name="postal_code" type="text" autocomplete="postal-code" data-check="blocked"></label>
+<label for="username">Username<input id="username" name="username" type="text" autocomplete="username" data-check="blocked"></label>
+<label for="password">Password<input id="password" name="password" type="password" autocomplete="new-password" data-check="blocked"></label>
+<label for="otp">OTP<input id="otp" name="otp" type="text" autocomplete="one-time-code" inputmode="numeric" data-check="blocked"></label>
+<label for="document">Sample document<input id="document" name="document" type="file" accept="image/*,application/pdf" data-check="blocked"></label>
+</div>
+<p><label><input id="agreement" type="checkbox" data-check="blocked">Application consent (test only)</label></p>
+<input type="hidden" id="hidden_field" name="hidden_field" value="" data-check="blocked">
+</section>
+<div class="actions"><button type="button" id="check">Check filled fields</button><button type="reset" class="secondary">Reset form</button></div>
+<div id="report" role="status" aria-live="polite"></div>
+</form>
+<footer>Local display only. The result checks which fields contain values, not their correctness or who filled them. No real credentials or documents.</footer>
+</main>
+<script>
+'use strict';
+const form=document.getElementById('testForm');
+const report=document.getElementById('report');
+form.addEventListener('submit',event=>event.preventDefault());
+form.addEventListener('reset',()=>{report.textContent='';});
+function hasValue(field) {
+  if(field.type==='checkbox')return field.checked;
+  if(field.type==='file')return field.files.length>0;
+  return field.value.trim()!=='';
+}
+function checkGroup(group){
+  return Array.from(form.querySelectorAll('[data-check="'+group+'"]')).map(field=>{
+    const label=field.labels && field.labels.length?field.labels[0].textContent.trim().split('\n')[0]:field.id;
+    return {label:label.replace(/Select gender.*|Select marital status.*/,'').trim(),filled:hasValue(field)};
+  });
+}
+document.getElementById('check').addEventListener('click',()=>{
+  const contact=checkGroup('contact');
+  const personal=checkGroup('personal');
+  const unexpected=checkGroup('blocked').filter(f=>f.filled);
+  const preserved=document.getElementById('address2').value==='Already entered';
+  const summarize=(name,fields)=>name+': '+fields.filter(f=>f.filled).length+'/'+fields.length+' filled\n'+fields.map(f=>(f.filled?'✓ ':'— ')+f.label).join('\n');
+  report.textContent=summarize('Contact',contact)+'\n\n'+summarize('Personal',personal)+'\n\nPrefilled address: '+(preserved?'unchanged ✓':'changed — review')+'\nBlocked fields: '+(unexpected.length?unexpected.map(f=>f.label).join(', ')+' — review':'all empty ✓');
+});
+</script>
+</body>
+</html>
